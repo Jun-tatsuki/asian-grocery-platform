@@ -33,7 +33,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="bg-white p-8 rounded-lg shadow w-full max-w-md">
         <h1 className="text-2xl font-bold mb-6 text-center">Log In</h1>
 
@@ -63,7 +63,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+            className="w-full bg-sage text-white py-2 rounded hover:bg-sage-dark disabled:opacity-50"
           >
             {loading ? "Logging in..." : "Log In"}
           </button>
@@ -71,7 +71,7 @@ export default function LoginPage() {
 
         <p className="text-center text-sm mt-4">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-green-600 hover:underline">
+          <Link href="/register" className="text-sage hover:underline">
             Sign up
           </Link>
         </p>

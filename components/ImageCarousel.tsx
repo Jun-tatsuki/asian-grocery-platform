@@ -15,7 +15,7 @@ export default function ImageCarousel({ imageUrls }: { imageUrls: string[] }) {
   }
 
   return (
-    <div className="relative h-72 w-full bg-gray-100">
+    <div className="relative h-72 w-full bg-sage-mist">
       <Image
         src={imageUrls[current]}
         alt={`image ${current + 1}`}

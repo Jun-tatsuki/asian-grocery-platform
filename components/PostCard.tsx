@@ -14,10 +14,11 @@ type Post = {
   isLiked: boolean;
 };
 
-export default function PostCard({ post }: { post: Post }) {
+export default function PostCard({ post, index = 0 }: { post: Post; index?: number }) {
   return (
     <div
-      className={`border-gray-300 rounded-lg overflow-hidden border transition duration-200 ${post.type === "NEW_ARRIVAL" ? "hover:border-emerald-400" : "hover:border-pink-500"}`}
+      className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-pink-500"}`}
+      style={{ animationDelay: `${0.05 + index * 0.07}s` }}
     >
       <ImageCarousel imageUrls={post.imageUrls} />
       <div className="p-4">

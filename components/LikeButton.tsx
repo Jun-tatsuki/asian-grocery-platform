@@ -38,7 +38,7 @@ export default function LikeButton({
       onClick={handleLike}
       disabled={loading}
       className={`flex items-center gap-1 text-sm transition-colors ${
-        liked ? "text-red-500" : "text-gray-400 hover:text-red-400"
+        liked ? "text-sage" : "text-gray-400 hover:bg-sage-mist hover:text-sage rounded-md px-2 py-1"
       }`}
     >
       ♥ {count}

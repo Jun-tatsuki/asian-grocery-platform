@@ -71,7 +71,7 @@ export default function AdminPage() {
             onClick={() => setTab(t)}
             className={`px-4 py-2 rounded font-medium capitalize ${
               tab === t
-                ? "bg-green-600 text-white"
+                ? "bg-sage text-white"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -91,7 +91,7 @@ export default function AdminPage() {
                 <p className="font-medium">{store.name}</p>
                 <p className="text-sm text-gray-500">{store.address}</p>
                 <span
-                  className={`text-xs font-medium ${store.isApproved ? "text-green-600" : "text-yellow-600"}`}
+                  className={`text-xs font-medium ${store.isApproved ? "text-sage" : "text-yellow-600"}`}
                 >
                   {store.isApproved ? "Approved" : "Pending"}
                 </span>
@@ -100,7 +100,7 @@ export default function AdminPage() {
                 {!store.isApproved ? (
                   <button
                     onClick={() => updateStore(store.id, true)}
-                    className="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700"
+                    className="bg-sage text-white px-3 py-1 rounded text-sm hover:bg-sage-dark"
                   >
                     Approve
                   </button>
@@ -129,7 +129,7 @@ export default function AdminPage() {
                 <p className="font-medium">{post.title}</p>
                 <p className="text-sm text-gray-500">{post.type}</p>
                 <span
-                  className={`text-xs font-medium ${post.isVisible ? "text-green-600" : "text-red-500"}`}
+                  className={`text-xs font-medium ${post.isVisible ? "text-sage" : "text-red-500"}`}
                 >
                   {post.isVisible ? "Visible" : "Hidden"}
                 </span>
@@ -139,7 +139,7 @@ export default function AdminPage() {
                 className={`px-3 py-1 rounded text-sm text-white ${
                   post.isVisible
                     ? "bg-red-500 hover:bg-red-600"
-                    : "bg-green-600 hover:bg-green-700"
+                    : "bg-sage hover:bg-sage-dark"
                 }`}
               >
                 {post.isVisible ? "Hide" : "Show"}
@@ -167,7 +167,7 @@ export default function AdminPage() {
                   className={`px-3 py-1 rounded text-sm text-white ${
                     user.isActive
                       ? "bg-red-500 hover:bg-red-600"
-                      : "bg-green-600 hover:bg-green-700"
+                      : "bg-sage hover:bg-sage-dark"
                   }`}
                 >
                   {user.isActive ? "Ban" : "Unban"}

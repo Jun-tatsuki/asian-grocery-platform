@@ -186,19 +186,19 @@ export default function SettingsPage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
               required
             />
           </div>
           {nameMsg && (
-            <p className={`text-sm ${nameMsg.includes("successfully") ? "text-green-600" : "text-red-500"}`}>
+            <p className={`text-sm ${nameMsg.includes("successfully") ? "text-sage" : "text-red-500"}`}>
               {nameMsg}
             </p>
           )}
           <button
             type="submit"
             disabled={nameLoading}
-            className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50 text-sm"
+            className="bg-sage text-white px-4 py-2 rounded hover:bg-sage-dark disabled:opacity-50 text-sm"
           >
             {nameLoading ? "Saving..." : "Save Name"}
           </button>
@@ -217,7 +217,7 @@ export default function SettingsPage() {
               type="password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
               required
             />
           </div>
@@ -229,7 +229,7 @@ export default function SettingsPage() {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
               required
             />
           </div>
@@ -241,19 +241,19 @@ export default function SettingsPage() {
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
               required
             />
           </div>
           {passMsg && (
-            <p className={`text-sm ${passMsg.includes("successfully") ? "text-green-600" : "text-red-500"}`}>
+            <p className={`text-sm ${passMsg.includes("successfully") ? "text-sage" : "text-red-500"}`}>
               {passMsg}
             </p>
           )}
           <button
             type="submit"
             disabled={passLoading}
-            className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50 text-sm"
+            className="bg-sage text-white px-4 py-2 rounded hover:bg-sage-dark disabled:opacity-50 text-sm"
           >
             {passLoading ? "Saving..." : "Update Password"}
           </button>
@@ -278,7 +278,7 @@ export default function SettingsPage() {
                 type="text"
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
                 required
               />
             </div>
@@ -290,7 +290,7 @@ export default function SettingsPage() {
                 type="text"
                 value={storeAddress}
                 onChange={(e) => setStoreAddress(e.target.value)}
-                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
                 required
               />
             </div>
@@ -302,18 +302,18 @@ export default function SettingsPage() {
                 value={storeDescription}
                 onChange={(e) => setStoreDescription(e.target.value)}
                 rows={3}
-                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
               />
             </div>
             {storeMsg && (
-              <p className={`text-sm ${storeMsg.includes("updated") ? "text-green-600" : "text-red-500"}`}>
+              <p className={`text-sm ${storeMsg.includes("updated") ? "text-sage" : "text-red-500"}`}>
                 {storeMsg}
               </p>
             )}
             <button
               type="submit"
               disabled={storeLoading}
-              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50 text-sm"
+              className="bg-sage text-white px-4 py-2 rounded hover:bg-sage-dark disabled:opacity-50 text-sm"
             >
               {storeLoading ? "Saving..." : "Save Store Info"}
             </button>

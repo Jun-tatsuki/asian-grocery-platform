@@ -160,12 +160,12 @@ export default function DashboardPage() {
             <button
               type="submit"
               disabled={storeLoading}
-              className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+              className="w-full bg-sage text-white py-2 rounded hover:bg-sage-dark disabled:opacity-50"
             >
               {storeLoading ? "Registering..." : "Register Store"}
             </button>
           </form>
-          {message && <p className="text-green-600 text-sm mt-4">{message}</p>}
+          {message && <p className="text-sage text-sm mt-4">{message}</p>}
         </div>
       ) : !store.isApproved ? (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
@@ -225,11 +225,11 @@ export default function DashboardPage() {
               />
             </div>
 
-            {message && <p className="text-green-600 text-sm">{message}</p>}
+            {message && <p className="text-sage text-sm">{message}</p>}
             <button
               type="submit"
               disabled={postLoading}
-              className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+              className="w-full bg-sage text-white py-2 rounded hover:bg-sage-dark disabled:opacity-50"
             >
               {postLoading ? "Posting..." : "Create Post"}
             </button>
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                         <div className="flex gap-2">
                           <button
                             type="submit"
-                            className="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700"
+                            className="bg-sage text-white px-3 py-1 rounded text-sm hover:bg-sage-dark"
                           >
                             Save
                           </button>

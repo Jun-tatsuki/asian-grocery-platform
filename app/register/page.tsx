@@ -40,7 +40,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="bg-white p-8 rounded-lg shadow w-full max-w-md">
         <h1 className="text-2xl font-bold mb-6 text-center">
           Create an Account
@@ -92,7 +92,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+            className="w-full bg-sage text-white py-2 rounded hover:bg-sage-dark disabled:opacity-50"
           >
             {loading ? "Creating account..." : "Register"}
           </button>
@@ -100,7 +100,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm mt-4">
           Already have an account?{" "}
-          <Link href="/login" className="text-green-600 hover:underline">
+          <Link href="/login" className="text-sage hover:underline">
             Log in
           </Link>
         </p>

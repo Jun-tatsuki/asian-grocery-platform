@@ -28,7 +28,9 @@ export default async function HomePage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center mb-2">Asian Grocery Hub</h1>
+      <h1 className="text-3xl font-bold text-center mb-2">
+        Discover Fresh & New
+      </h1>
       <p className="text-center text-gray-500 mb-8">
         Discover sales and new arrivals at Asian grocery stores near you
       </p>
@@ -38,8 +40,8 @@ export default async function HomePage({
           href="/?tab=new"
           className={`px-4 py-2 rounded font-medium ${
             activeTab === "NEW_ARRIVAL"
-              ? "bg-green-600 text-white"
-              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              ? "bg-sage text-white"
+              : "bg-transparent border border-gray-200 text-gray-500 hover:border-sage-pale hover:text-sage"
           }`}
         >
           New Arrivals
@@ -48,21 +50,28 @@ export default async function HomePage({
           href="/?tab=sale"
           className={`px-4 py-2 rounded font-medium ${
             activeTab === "SALE"
-              ? "bg-green-600 text-white"
-              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              ? "bg-sage text-white"
+              : "bg-transparent border border-gray-200 text-gray-500 hover:border-sage-pale hover:text-sage"
           }`}
         >
           Sale
         </a>
       </div>
 
+      <div className="flex items-center gap-3 pb-5">
+        <div className="flex-1 h-px bg-gray-200" />
+        <span className="text-sm text-sage">LATEST POSTS</span>
+        <div className="flex-1 h-px bg-gray-200" />
+      </div>
+
       {posts.length === 0 ? (
         <p className="text-center text-gray-400 mt-16">No posts yet.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <PostCard
               key={post.id}
+              index={i}
               post={{
                 ...post,
                 createdAt: post.createdAt.toISOString(),

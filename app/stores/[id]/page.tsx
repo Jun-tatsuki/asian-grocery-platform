@@ -47,8 +47,8 @@ export default async function StorePage({
           href={`/stores/${id}?tab=new`}
           className={`px-4 py-2 rounded font-medium ${
             activeTab === "NEW_ARRIVAL"
-              ? "bg-green-600 text-white"
-              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              ? "bg-sage text-white"
+              : "bg-white border border-gray-200 text-gray-500 hover:border-sage-pale hover:text-sage"
           }`}
         >
           New Arrivals
@@ -57,8 +57,8 @@ export default async function StorePage({
           href={`/stores/${id}?tab=sale`}
           className={`px-4 py-2 rounded font-medium ${
             activeTab === "SALE"
-              ? "bg-green-600 text-white"
-              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              ? "bg-sage text-white"
+              : "bg-white border border-gray-200 text-gray-500 hover:border-sage-pale hover:text-sage"
           }`}
         >
           Sale
