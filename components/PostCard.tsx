@@ -14,10 +14,16 @@ type Post = {
   isLiked: boolean;
 };
 
-export default function PostCard({ post, index = 0 }: { post: Post; index?: number }) {
+export default function PostCard({
+  post,
+  index = 0,
+}: {
+  post: Post;
+  index?: number;
+}) {
   return (
     <div
-      className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-pink-500"}`}
+      className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-rose"}`}
       style={{ animationDelay: `${0.05 + index * 0.07}s` }}
     >
       <ImageCarousel imageUrls={post.imageUrls} />
@@ -28,6 +34,7 @@ export default function PostCard({ post, index = 0 }: { post: Post; index?: numb
             {post.description}
           </p>
         )}
+        <hr className="border-t border-gray-100 mt-3" />
         <div className="flex items-center justify-between mt-2">
           <div>
             <Link

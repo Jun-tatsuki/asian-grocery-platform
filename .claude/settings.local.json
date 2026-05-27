@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/tatsuki/Desktop/asian-grocery-platform/public/icons)"
+    ],
+    "additionalDirectories": [
+      "/Users/tatsuki/Desktop/asian-grocery-platform/public"
+    ]
+  }
+}
