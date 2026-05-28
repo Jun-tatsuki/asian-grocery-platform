@@ -50,8 +50,8 @@ export default async function HomePage({
           href="/?tab=sale"
           className={`px-4 py-2 rounded font-medium ${
             activeTab === "SALE"
-              ? "bg-sage text-white"
-              : "bg-transparent border border-gray-200 text-gray-500 hover:border-sage-pale hover:text-sage"
+              ? "bg-rose text-white"
+              : "bg-transparent border border-gray-200 text-gray-500 hover:border-rose hover:text-rose"
           }`}
         >
           Sale
