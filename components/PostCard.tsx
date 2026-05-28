@@ -26,7 +26,18 @@ export default function PostCard({
       className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-rose"}`}
       style={{ animationDelay: `${0.05 + index * 0.07}s` }}
     >
-      <ImageCarousel imageUrls={post.imageUrls} />
+      <div className="relative">
+        <ImageCarousel imageUrls={post.imageUrls} />
+        {post.type === "NEW_ARRIVAL" ? (
+          <span className="absolute top-2 left-2 bg-sage-pale/50 text-sage text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow">
+            New
+          </span>
+        ) : (
+          <span className="absolute top-2 left-2 bg-rose/10 text-rose text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow">
+            Sale
+          </span>
+        )}
+      </div>
       <div className="p-4">
         <h2 className="font-semibold mt-1">{post.title}</h2>
         {post.description && (

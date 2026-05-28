@@ -8,13 +8,14 @@ export default async function HomePage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const { tab } = await searchParams;
-  const activeTab = tab === "sale" ? "SALE" : "NEW_ARRIVAL";
+  const activeTab =
+    tab === "sale" ? "SALE" : tab === "new" ? "NEW_ARRIVAL" : null;
   const session = await auth();
   const userId = (session?.user as any)?.id;
 
   const posts = await prisma.post.findMany({
     where: {
-      type: activeTab,
+      ...(activeTab ? { type: activeTab } : {}),
       isVisible: true,
       store: { isApproved: true },
     },
@@ -36,6 +37,16 @@ export default async function HomePage({
       </p>
 
       <div className="flex gap-2 mb-6">
+        <a
+          href="/"
+          className={`px-4 py-2 rounded font-medium ${
+            activeTab === null
+              ? "bg-gray-500 text-white"
+              : "bg-transparent border border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-700"
+          }`}
+        >
+          All
+        </a>
         <a
           href="/?tab=new"
           className={`px-4 py-2 rounded font-medium ${
