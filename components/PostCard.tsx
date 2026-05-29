@@ -23,7 +23,7 @@ export default function PostCard({
 }) {
   return (
     <div
-      className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-rose"}`}
+      className={`bg-white border-transparent rounded-lg overflow-hidden border hover:-translate-y-1 hover:shadow-xl transition duration-200 animate-fade-up ${post.type === "NEW_ARRIVAL" ? "hover:border-sage-light" : "hover:border-sale-light"}`}
       style={{ animationDelay: `${0.05 + index * 0.07}s` }}
     >
       <div className="relative">
@@ -33,7 +33,7 @@ export default function PostCard({
             New
           </span>
         ) : (
-          <span className="absolute top-2 left-2 bg-rose/10 text-rose text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow">
+          <span className="absolute top-2 left-2 bg-sale-mist/50 text-sale-light text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow">
             Sale
           </span>
         )}

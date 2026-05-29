@@ -15,7 +15,9 @@ export default function Navbar() {
       <div className="flex items-center gap-4">
         {session ? (
           <>
-            <span className="text-sm text-sage-pale">{session.user?.name}</span>
+            <span className="text-sm text-sage-pale">
+              Logged in as {session.user?.name} ({((session.user as any)?.role as string ?? "user").toLowerCase()})
+            </span>
             {(session.user as any)?.role === "OWNER" && (
               <Link
                 href="/dashboard"

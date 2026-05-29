@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F3F4F6;
+  --background: #f3f4f6;
   --foreground: var(--color-neutral-900);
 }
 
@@ -11,20 +11,29 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-sage: #4E7B62;
-  --color-sage-light: #6A9E7F;
-  --color-sage-pale: #C8DDD0;
-  --color-sage-mist: #EBF3EE;
-  --color-sage-dark: #2A4A38;
+  --color-sage: #4e7b62;
+  --color-sage-light: #6a9e7f;
+  --color-sage-pale: #c8ddd0;
+  --color-sage-mist: #ebf3ee;
+  --color-sage-dark: #2a4a38;
 
-  --color-rose: #A0566B;
+  --color-sale: #c07830;
+  --color-sale-light: #d4924e;
+  --color-sale-mist: #f8f0e0;
+  --color-sale-dark: #6b3e0a;
 
   --animate-fade-up: fade-up 0.5s ease both;
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-color-scheme: dark) {
