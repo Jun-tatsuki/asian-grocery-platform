@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -14,6 +14,8 @@ export default function DashboardPage() {
   const [message, setMessage] = useState("");
   const [posts, setPosts] = useState<any[]>([]);
   const [editingPost, setEditingPost] = useState<any>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -55,7 +57,7 @@ export default function DashboardPage() {
     setMessage("");
 
     const formData = new FormData(e.currentTarget);
-    const files = formData.getAll("images") as File[];
+    const files = selectedFiles;
 
     // Upload all images to Cloudinary
     const imageUrls: string[] = [];
@@ -85,8 +87,23 @@ export default function DashboardPage() {
 
     setMessage("Post created successfully!");
     setPostLoading(false);
+    setSelectedFiles([]);
     fetchPosts(store.id);
     (e.target as HTMLFormElement).reset();
+  }
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const newFiles = Array.from(e.target.files ?? []);
+    setSelectedFiles((prev) => {
+      const merged = [...prev];
+      for (const file of newFiles) {
+        if (!merged.some((f) => f.name === file.name && f.size === file.size)) {
+          merged.push(file);
+        }
+      }
+      return merged.slice(0, 5);
+    });
+    e.target.value = "";
   }
 
   async function fetchPosts(storeId: string) {
@@ -216,13 +233,43 @@ export default function DashboardPage() {
                 Photos (up to 5)
               </label>
               <input
-                name="images"
+                ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 multiple
-                required
-                className="w-full"
+                onChange={handleFileChange}
+                className="hidden"
               />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="px-2 py-1 border rounded text-sm hover:bg-gray-50"
+              >
+                add photos
+              </button>
+              {selectedFiles.length > 0 && (
+                <ul className="mt-2 space-y-1">
+                  {selectedFiles.map((file, i) => (
+                    <li
+                      key={i}
+                      className="flex items-center justify-between text-sm"
+                    >
+                      <span className="truncate max-w-xs">{file.name}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedFiles((prev) =>
+                            prev.filter((_, idx) => idx !== i),
+                          )
+                        }
+                        className="ml-2 text-red-400 hover:text-red-600"
+                      >
+                        delete
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {message && <p className="text-sage text-sm">{message}</p>}
