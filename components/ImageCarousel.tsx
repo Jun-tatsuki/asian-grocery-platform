@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export default function ImageCarousel({ imageUrls }: { imageUrls: string[] }) {
+export default function ImageCarousel({
+  imageUrls,
+  type,
+}: {
+  imageUrls: string[];
+  type: string;
+}) {
   const [current, setCurrent] = useState(0);
 
   function prev() {
@@ -15,7 +21,9 @@ export default function ImageCarousel({ imageUrls }: { imageUrls: string[] }) {
   }
 
   return (
-    <div className="relative h-72 w-full bg-sage-mist">
+    <div
+      className={`relative h-72 w-full ${type === "NEW_ARRIVAL" ? "bg-sage-mist" : "bg-sale-mist"}`}
+    >
       <Image
         src={imageUrls[current]}
         alt={`image ${current + 1}`}
@@ -28,7 +36,7 @@ export default function ImageCarousel({ imageUrls }: { imageUrls: string[] }) {
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border border-sage-light bg-transparent text-sage-light hover:bg-sage-light/30 hover:text-white transition duration-200"
+            className={`absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border  hover:text-white transition ${type === "NEW_ARRIVAL" ? "border-sage-light bg-transparent text-sage-light hover:bg-sage-light/30" : "border-sale-light bg-transparent text-sale-light hover:bg-sale-light/30"} duration-200`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -46,7 +54,7 @@ export default function ImageCarousel({ imageUrls }: { imageUrls: string[] }) {
           </button>
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border border-sage-light bg-transparent text-sage-light hover:bg-sage-light/30 hover:text-white transition duration-200"
+            className={`absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border  hover:text-white transition ${type === "NEW_ARRIVAL" ? "border-sage-light bg-transparent text-sage-light hover:bg-sage-light/30" : "border-sale-light bg-transparent text-sale-light hover:bg-sale-light/30"} duration-200`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

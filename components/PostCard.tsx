@@ -27,7 +27,7 @@ export default function PostCard({
       style={{ animationDelay: `${0.05 + index * 0.07}s` }}
     >
       <div className="relative">
-        <ImageCarousel imageUrls={post.imageUrls} />
+        <ImageCarousel imageUrls={post.imageUrls} type={post.type} />
         {post.type === "NEW_ARRIVAL" ? (
           <span className="absolute top-2 left-2 bg-sage-pale/50 text-sage text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow">
             New
